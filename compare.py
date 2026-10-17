@@ -56,3 +56,21 @@ plt.tight_layout()
 plt.savefig("performance_comparison.png", dpi=150)
 plt.show()
 print("Comparison chart saved as 'performance_comparison.png'")
+
+#record video
+video_env = RecordVideo(
+    gym.make("InvertedPendulum-v5", render_mode="rgb_array"),
+    video_folder="./videos/",
+    name_prefix="trained_agent",
+    episode_trigger=lambda x: True,
+)
+
+obs, info = video_env.reset()
+done = False
+while not done:
+    action, _ = model_trained.predict(obs, deterministic=True)
+    obs, reward, terminated, truncated, info = video_env.step(action)
+    done = terminated or truncated
+
+video_env.close()
+print("Video saved in ./videos/ folder")
