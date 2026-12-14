@@ -1,7 +1,8 @@
 from stable_baselines3 import PPO
 import gymnasium as gym
 
-model = PPO.load("./best_model/best_model")
+#model = PPO.load("./best_model/best_model")
+model = PPO.load("./ppo_pendulum_trained")
 
 env = gym.make(
     "InvertedPendulum-v5",
